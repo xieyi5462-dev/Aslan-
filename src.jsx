@@ -92,6 +92,48 @@ function Hero({open, active, paused, pause}){
     </div>
   </section>
 }
+const streamIds = new Set((import.meta.env.VITE_STREAM_IDS || '').split(','))
+
+function ProjectVideo({id}) {
+  const video = useRef(null)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    const player = video.current
+    let hls
+    let disposed = false
+    const fail = () => { if (!disposed) setFailed(true) }
+    const url = '/media/streams/' + id + '/index.m3u8'
+    if (!streamIds.has(String(id))) {
+      player.src = '/media/' + id + '.mp4'
+    } else if (player.canPlayType('application/vnd.apple.mpegurl')) {
+      player.src = url
+    } else {
+      import('hls.js/light').then(({default: Hls}) => {
+        if (disposed) return
+        if (!Hls.isSupported()) return fail()
+        hls = new Hls({backBufferLength: 20})
+        hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) fail() })
+        hls.loadSource(url)
+        hls.attachMedia(player)
+      }).catch(fail)
+    }
+    return () => {
+      disposed = true
+      hls?.destroy()
+      player.removeAttribute('src')
+      player.load()
+    }
+  }, [id, attempt])
+  return <>
+    <video ref={video} controls autoPlay playsInline onError={() => setFailed(true)}/>
+    {failed && <button type="button" onClick={() => {
+      setFailed(false)
+      setAttempt(n => n + 1)
+    }}>视频加载失败，点击重试</button>}
+  </>
+}
+
 function Viewer({items, index, open}) {
   const dialog = useRef(null)
   const {id, title, category} = items[index]
@@ -122,7 +164,7 @@ function Viewer({items, index, open}) {
         <h3 aria-live="polite">{title}</h3>
         <button aria-label="关闭" className="round" onClick={() => open(null)}>×</button>
       </div>
-      <video key={id} controls autoPlay playsInline src={'/media/' + id + '.mp4'}/>
+      <ProjectVideo key={id} id={id}/>
       <div className="caption">
         {category}
         <div className="sequence">

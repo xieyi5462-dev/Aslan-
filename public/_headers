@@ -1,0 +1,5 @@
+/media/streams/:id/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+
+/media/streams/:id/part-*
+  Content-Type: video/mp2t
