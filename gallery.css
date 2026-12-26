@@ -1,0 +1,316 @@
+#work, #archive {
+  padding-top: clamp(50px, 5.6vw, 108px);
+  --muted: #a3a5aa;
+}
+.sequence {
+  display: flex;
+  align-items: center;
+}
+.projects.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 3vw, 56px) clamp(18px, 1.6vw, 30px);
+}
+.project {
+  text-align: left;
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  color: #fafafa;
+}
+.grid .project { grid-template-columns: 1fr auto; grid-template-rows: auto 1fr }
+.frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #161719;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+.grid .frame { grid-column: 1 / -1 }
+.frame img, .frame video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+}
+.frame video { opacity: 0; transition: opacity .28s }
+.frame video.ready { opacity: 1 }
+.play-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(.92);
+  opacity: 0;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  background: #080a0d59;
+  border: 1px solid #ffffffb3;
+  color: white;
+  border-radius: 50%;
+  transition: opacity .22s, transform .22s;
+}
+.play-mark b { transform: scale(.8) }
+.project:is(:hover, :focus-visible) .play-mark {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+.project-name {
+  font-size: clamp(16px, 1.25vw, 23px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.category {
+  font-size: clamp(12px, .92vw, 16px);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.duration, .sequence span {
+  font: 12px/1.35 ui-monospace, Menlo, monospace;
+  letter-spacing: .035em;
+}
+.grid .duration {
+  position: absolute;
+  grid-area: 1 / 1 / 2 / -1;
+  place-self: end;
+  margin: 12px;
+  padding: 3px 7px;
+  color: white;
+  background: #090a0bcc;
+  border-radius: 3px;
+  pointer-events: none;
+}
+dialog article video {background: #000; object-fit: contain}
+.sequence { gap: 14px }
+.sequence span { margin-right: 8px }
+dialog .round { flex-shrink: 0; font-size: 24px }
+dialog .caption { gap: 12px }
+dialog .caption:first-child {margin-top: 0}
+dialog .sequence button {margin: 0}
+:focus-visible {outline: 2px solid var(--gold); outline-offset: 3px}
+dialog .round:focus-visible {outline-offset: -2px}
+@media (max-width: 850px) {
+  .grid .duration { font-size: 11px; margin: 8px }
+}
+@media (max-width: 660px) {
+  .grid .project { gap: 11px }
+  dialog .round {width: 38px; height: 38px}
+}
+
+#work {padding-bottom: clamp(60px, 6.4vw, 124px)}
+.jump {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  padding: 8px 0;
+  color: #dedede;
+}
+.jump svg {color: var(--gold)}
+#work .grid {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: clamp(14px, 1.7vw, 32px);
+}
+#work .project {
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1fr auto auto;
+  gap: 8px;
+  --inset: clamp(22px, 2vw, 40px);
+  isolation: isolate;
+}
+#work .star-border {
+  display: grid;
+  padding: 0;
+  line-height: inherit;
+  font-weight: inherit;
+}
+#work .star-border::before {z-index: 0}
+#work .star-border__light {z-index: 1}
+#work .star-border:focus-visible {outline-color: var(--gold)}
+#work .frame {grid-area: 1 / 1 / -1 / -1; z-index: -1; border-radius: inherit}
+#work .frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 43%, #03050940 60%, #030509e3);
+  transition: opacity .3s;
+}
+#work .project-name {
+  grid-area: 3 / 1 / 4 / -1;
+  font-size: clamp(18px, 1.65vw, 31px);
+  margin: 0 var(--inset) var(--inset);
+  color: white;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-shadow: 0 1px 10px #0005;
+}
+#work .category {
+  grid-area: 2 / 1;
+  margin-left: var(--inset);
+  font-size: clamp(12px, .95vw, 17px);
+  letter-spacing: .1em;
+  color: #efefef;
+}
+#work .duration {
+  grid-area: 1 / 2;
+  place-self: start end;
+  margin: 16px;
+}
+#work .project:is(:hover, :focus-visible) .frame::after {opacity: .75}
+#work .play-mark {z-index: 1}
+@media (max-width: 850px) {
+  #work .project {--inset: 16px; gap: 4px}
+  #work .frame::after {background: linear-gradient(transparent 32%, #03050955 56%, #030509ec)}
+  #work .duration {margin: 10px}
+  #work .project-name {font-size: 16px}
+  .jump {font-size: 13px; gap: 6px}
+}
+@media (max-width: 700px) {
+  #work .grid {grid-template-columns: minmax(0, 1fr)}
+  #work .project-name {font-size: clamp(16px, 4.5vw, 22px)}
+}
+
+/* Archive index. The three stills share a grid cell and fan out together. */
+#archive { padding-bottom: 48px; border-bottom: 0 }
+#archive .section-head { margin-bottom: clamp(24px, 2.4vw, 48px) }
+.archive-total {
+  display: flex;
+  align-items: center;
+  gap: .85em;
+  color: #dedbd8;
+  font-size: clamp(13px, 1.1vw, 18px);
+  letter-spacing: .05em;
+  padding-bottom: .4em;
+}
+.archive-total span { color: var(--gold) }
+.archive-index { border-bottom: 1px solid var(--line) }
+.collection { border-top: 1px solid var(--line) }
+.archive-toggle {
+  --still: clamp(48px, min(14vw, 13.4svh), 150px);
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  min-height: clamp(82px, 12.3svh, 140px);
+  scroll-margin-top: 3svh;
+}
+.archive-title {
+  display: flex;
+  align-items: flex-start;
+  font-size: clamp(20px, 2.6vw, 48px);
+  line-height: 1.24;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+.archive-title sup {
+  margin: .28em 0 0 .8em;
+  color: var(--gold);
+  font: 500 clamp(11px, .95vw, 17px)/1 ui-monospace, Menlo, monospace;
+  letter-spacing: .04em;
+}
+.cover-stack {
+  display: grid;
+  justify-content: center;
+  width: calc(var(--still) * 2.24);
+  margin-right: clamp(calc(var(--still) * .65), 6vw, 120px);
+}
+.cover-stack img {
+  grid-area: 1 / 1;
+  width: var(--still);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+  outline: 1px solid #ffffff40;
+  outline-offset: -1px;
+  box-shadow: 0 3px 12px #0006;
+  transition: transform .42s cubic-bezier(.2,.75,.2,1);
+}
+.cover-stack img:first-child { transform: translateX(-62%) rotate(-6deg) }
+.cover-stack img:nth-child(2) { transform: translateY(-5%) rotate(-1deg) }
+.cover-stack img:last-child { transform: translateX(62%) rotate(5deg) }
+.archive-icon {
+  width: clamp(32px, 3.2vw, 58px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff61;
+  border-radius: 50%;
+  transition: background .25s, border-color .25s, color .25s;
+}
+.archive-icon::before, .archive-icon::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 42%;
+  height: 1.5px;
+  background: currentColor;
+}
+.archive-icon::after { transform: rotate(90deg); transition: transform .3s }
+.archive-toggle[aria-expanded=true] .archive-icon::after { transform: rotate(0deg) }
+.archive-toggle:is([aria-expanded=true], :focus-visible) { color: var(--gold) }
+.archive-toggle:is([aria-expanded=true], :focus-visible) .archive-icon {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #16100e;
+}
+@media (hover: hover) {
+  .archive-toggle:hover .archive-icon { border-color: var(--gold) }
+  .archive-toggle:is(:hover, :focus-visible) .cover-stack img:first-child { transform: translateX(-106%) }
+  .archive-toggle:is(:hover, :focus-visible) .cover-stack img:nth-child(2) { transform: none }
+  .archive-toggle:is(:hover, :focus-visible) .cover-stack img:last-child { transform: translateX(106%) }
+}
+
+.archive-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows .38s cubic-bezier(.25,.75,.25,1);
+}
+.archive-panel[inert] { grid-template-rows: 0fr }
+.archive-panel > div { min-height: 0; overflow: hidden }
+/* Settle the previous row before positioning a newly selected category. */
+.archive-index:has([aria-expanded=true]) .archive-panel[inert] { transition: none }
+.archive-panel .projects {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(22px, 2.2vw, 40px) clamp(14px, 1.5vw, 26px);
+  padding: 6px 0 clamp(32px, 3.2vw, 60px);
+}
+.archive-panel .project { grid-template-columns: 1fr; gap: 10px }
+.archive-panel .project:focus-visible { outline-offset: -2px }
+.archive-panel .project-name {
+  align-self: start;
+  font-size: clamp(14px, 1.1vw, 20px);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.archive-panel .category { display: none }
+@media (max-width: 1100px) {
+  .archive-panel .projects { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .archive-title { font-size: clamp(20px, 3.6vw, 29px) }
+}
+@media (max-width: 760px) {
+  .archive-panel .projects { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .archive-icon { width: 34px }
+  .cover-stack { margin-right: 8vw }
+}
+@media (max-width: 480px) {
+  .archive-title sup { margin-left: .5em; font-size: 10px }
+  .archive-icon { width: 28px }
+  .archive-toggle { min-height: clamp(72px, 10.6svh, 92px) }
+  .cover-stack img { border-radius: 2px }
+  .archive-panel .projects { column-gap: 12px }
+  .archive-panel .duration { margin: 5px; padding: 2px 4px; font-size: 10px }
+  .archive-panel .project-name { font-size: 13px }
+  .archive-panel .play-mark { width: 38px; height: 38px }
+  .archive-total { font-size: 12px; gap: .55em }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project, .play-mark, .archive-toggle, .archive-panel, .cover-stack img,
+  .archive-icon, .archive-icon::after { transition: none }
+}

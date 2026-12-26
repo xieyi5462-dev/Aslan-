@@ -1,0 +1,30 @@
+.magic-rings {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.magic-rings__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Keep the light arcs visible when WebGL 2 is unavailable. */
+.magic-rings[data-fallback]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle closest-side,
+    transparent 58%, #a855f744 69%, #a855f7 70%, #a855f733 71%, transparent 80%,
+    #9a59f655 89%, #9a59f6 90%, #9a59f644 91%, transparent 101%,
+    #885cf566 109%, #885cf5 110%, #885cf544 111%, transparent 120%,
+    #795ef444 129%, #795ef4 130%, #795ef433 131%, transparent 140%,
+    #7062f333 149%, #7062f3aa 150%, #7062f322 151%, transparent 160%,
+    #6366f122 169%, #6366f188 170%, #6366f122 171%, transparent 180%);
+  mask-image: linear-gradient(transparent 9%, #000 50%, transparent 91%);
+}

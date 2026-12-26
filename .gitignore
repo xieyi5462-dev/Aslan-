@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.DS_Store
+aslan个人网站作品集/
+
+# 本地制作文件、预览和备份。网站实际使用的媒体保留在 public/。
+/output/
+/previews/
+/tmp/
+/*.mp4
+/*.mov
+/个人形象照.jpg
+/我的微信二维码.jpg
+/我的联系方式.txt
+
+# 本地配置
+.env
+.env.*
+!.env.example

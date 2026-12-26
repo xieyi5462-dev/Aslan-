@@ -1,0 +1,84 @@
+/* The artwork stays in its normal layout beneath two moving mattes. */
+.shutters {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.is-opening .shutters { display: block }
+.shutters > div {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(50% + 1px);
+  background: #0b0a0b;
+  transform: translateY(-101%);
+}
+.shutters > div + div { inset: auto 0 0; transform: translateY(101%) }
+.shutters::before, .shutters::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: calc(50% - min(16vw, 130px));
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+  z-index: 1;
+  animation: draw-line 1.12s cubic-bezier(.68,0,.23,1) both;
+}
+.shutters::after { right: 0; rotate: 180deg }
+@keyframes draw-line {
+  0% { clip-path: inset(0 0 0 100%) }
+  56% { clip-path: inset(0) }
+  100% { clip-path: inset(0 100% 0 0) }
+}
+.is-opening .logo svg { pointer-events: none }
+.is-opening h1, .section-head h2 { overflow: hidden }
+.latin-name > span, .cn-name, .title-word {
+  display: inline-block;
+  transform-origin: left bottom;
+}
+.latin-name { white-space: nowrap }
+.latin-name > span { transform-origin: center bottom }
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: clamp(8px, .85vw, 16px);
+  align-items: end;
+  margin-bottom: clamp(24px, 3.2vw, 56px);
+}
+.section-head .label {
+  grid-column: 1;
+  width: fit-content;
+  font-weight: 500;
+  font-size: clamp(13px, 1.1vw, 19px);
+  letter-spacing: .1em;
+}
+.section-head h2 {
+  grid-area: 2 / 1;
+  margin: 0 0 0 -.045em;
+  font-weight: 600;
+  font-size: min(8.15vw, 157px);
+  line-height: 1.09;
+  letter-spacing: -.048em;
+  white-space: nowrap;
+  padding: 0 .04em .08em 0;
+  margin-bottom: -.08em;
+}
+.section-head h2 em { color: var(--gold); font-style: normal }
+.section-head :is(.jump,.archive-total) { grid-area: 2 / 2; margin-bottom: .35em }
+footer .section-head { width: 100%; margin-bottom: clamp(12px, 2svh, 32px) }
+footer .section-head h2 { font-size: min(14vw,23svh,265px) }
+@media(max-width: 740px) {
+  .section-head { align-items: center }
+  .section-head h2 { grid-column: 1 / -1; font-size: 11.85vw }
+  .section-head :is(.jump,.archive-total) { grid-area: 1 / 2; margin-bottom: 0; padding: 0 }
+  footer .section-head h2 { font-size: 17.5vw }
+}
+
+/* Only marked by the observer. All content remains visible without animations. */
+[data-motion-wait] { opacity: 0; transition: none !important }
+#work .project, .archive-panel .project, .contact-details a, .wechat-qr,
+.section-head .jump { transition-property: color, background-color, border-color }
+@media(prefers-reduced-motion: reduce) {
+  [data-motion-wait] { opacity: 1 }
+  .shutters { display: none !important }
+}
